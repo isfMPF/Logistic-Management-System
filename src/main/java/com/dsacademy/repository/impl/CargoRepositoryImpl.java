@@ -55,7 +55,7 @@ public class CargoRepositoryImpl implements CargoRepository {
     @Override
     public List<AbstractCargo> findAllNew() {
         return cargos.values().stream()
-                .filter(c -> c.getStatus() == CargoStatus.NEW)
+                .filter(c -> Objects.equals(CargoStatus.NEW, c.getStatus()))
                 .collect(Collectors.toList());
     }
 
@@ -68,7 +68,7 @@ public class CargoRepositoryImpl implements CargoRepository {
     @Override
     public List<AbstractCargo> findAllByStatus(CargoStatus status) {
         return cargos.values().stream()
-                .filter(cargo -> cargo.getStatus() == status)
+                .filter(cargo -> Objects.equals(cargo.getStatus(), status))
                 .collect(Collectors.toList());
     }
 
@@ -91,7 +91,7 @@ public class CargoRepositoryImpl implements CargoRepository {
     @Override
     public List<AbstractCargo> findByDestination(String destination) {
         return cargos.values().stream()
-                .filter(cargo -> destination.equals(cargo.getDestination()))
+                .filter(cargo -> Objects.equals(cargo.getDestination(), destination))
                 .collect(Collectors.toList());
     }
 

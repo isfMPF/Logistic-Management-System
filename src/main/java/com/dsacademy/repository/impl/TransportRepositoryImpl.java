@@ -44,7 +44,7 @@ public class TransportRepositoryImpl implements TransportRepository {
     @Override
     public List<AbstractTransport> findAvailable() {
         return transportMap.values().stream()
-                .filter(transport -> transport.getStatus() == TransportStatus.AVAILABLE)
+                .filter(transport -> Objects.equals(TransportStatus.AVAILABLE, transport.getStatus()))
                 .collect(Collectors.toList());
     }
 
